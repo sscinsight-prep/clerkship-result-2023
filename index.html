@@ -194,6 +194,49 @@ padding:13px 22px;border-radius:999px;border:1px solid rgba(52,211,153,.55);box-
 box-shadow:0 16px 42px rgba(124,58,237,.45);transition:.2s;line-height:0}
 .promo:hover{transform:translateY(-2px);box-shadow:0 20px 50px rgba(236,72,153,.5)}
 .promo img{width:100%;height:auto;display:block}
+
+/* rank card modal */
+.rcard,.mrow{cursor:pointer}
+.modal-bg{position:fixed;inset:0;background:rgba(4,6,26,.72);backdrop-filter:blur(6px);z-index:100;
+display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-bg.open{display:flex}
+@media(min-width:640px){.modal-bg{align-items:center;padding:20px}}
+.rankcard{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:22px 18px 20px;
+background:linear-gradient(160deg,#141B57,#0B1030 60%);border:1px solid rgba(245,158,11,.55);
+box-shadow:0 -18px 60px rgba(0,0,0,.6),0 0 44px rgba(124,58,237,.35);animation:sheet .32s cubic-bezier(.2,.9,.3,1.15) both;position:relative}
+@media(min-width:640px){.rankcard{border-radius:26px}}
+@keyframes sheet{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+.rankcard::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;border-radius:26px 26px 0 0;
+background:linear-gradient(90deg,var(--gold),var(--pink),var(--purple),var(--cyan))}
+.rc-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(148,163,184,.45);
+background:rgba(255,255,255,.07);color:#fff;font-size:16px;cursor:pointer;z-index:2}
+.rc-head{text-align:center;margin-top:4px}
+.rc-head .q{display:inline-block;padding:6px 16px;border-radius:999px;font-weight:800;font-size:13px;color:#06281C;
+background:linear-gradient(90deg,#34D399,#6EE7B7);box-shadow:0 6px 18px rgba(52,211,153,.4)}
+.rc-head h3{font-size:25px;font-weight:900;margin:12px 0 3px;line-height:1.2}
+.rc-head .rl{color:var(--muted);font-size:14.5px}.rc-head .rl b{color:#fff}
+.rc-ranks{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0 12px}
+.rc-rank{border-radius:18px;padding:15px 10px;text-align:center;border:1px solid}
+.rc-rank.gen{background:linear-gradient(160deg,rgba(245,158,11,.24),rgba(245,158,11,.07));border-color:rgba(245,158,11,.65)}
+.rc-rank.cat{background:linear-gradient(160deg,rgba(34,211,238,.20),rgba(34,211,238,.05));border-color:rgba(34,211,238,.55)}
+.rc-rank small{display:block;font-size:11px;font-weight:900;letter-spacing:1.5px;color:var(--muted)}
+.rc-rank b{display:block;font-size:33px;font-weight:900;line-height:1.15}
+.rc-rank.gen b{color:var(--gold2)}.rc-rank.cat b{color:#67E8F9}
+.rc-rank span{font-size:12.5px;color:var(--muted);font-weight:600}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.rc-cell{background:rgba(255,255,255,.055);border:1px solid rgba(148,163,184,.28);border-radius:15px;padding:12px 13px}
+.rc-cell small{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--muted2);text-transform:uppercase}
+.rc-cell b{font-size:16.5px}
+.rc-pos{margin:4px 0 14px}
+.rc-pos .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.rc-track{height:13px;border-radius:99px;background:rgba(255,255,255,.10);position:relative;overflow:visible}
+.rc-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink))}
+.rc-dot{position:absolute;top:50%;width:21px;height:21px;border-radius:50%;background:var(--gold2);
+border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 4px 14px rgba(245,158,11,.7)}
+.rc-share{width:100%;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:16px;color:#fff;padding:16px;border-radius:999px;
+background:linear-gradient(90deg,#128C4B,#25D366);box-shadow:0 12px 28px rgba(37,211,102,.35)}
+.rc-brand{text-align:center;color:var(--muted2);font-size:12px;margin-top:13px;font-weight:600}
+.rc-brand b{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -376,6 +419,9 @@ Shortlist হলে Computer Typing Test-ই পরের বাধা। <b>Eng
 চূড়ান্ত যাচাইয়ের জন্য সবসময় Commission-এর official notice দেখুন।
 </footer>
 </div>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeCard()">
+<div class="rankcard" id="rankCard"></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -409,13 +455,13 @@ function passFilter(d){return (selCat<0||d[2]===selCat)&&((d[3]&selFlags)===selF
 function flagTags(f){return FLAGS.filter(([b])=>f&b).map(([,n])=>`<span class="tag fl">${n}</span>`).join('')}
 function resultCard(i,delay){
 const d=DATA[i],rank=i+1,pct=(rank/TOTAL*100);
-return `<div class="rcard" style="animation-delay:${Math.min(delay*35,420)}ms">
+return `<div class="rcard" onclick="openCard(${i})" style="animation-delay:${Math.min(delay*35,420)}ms">
 <div class="rankbadge"><small>RANK</small><b>${fmt(rank)}</b></div>
 <div class="rinfo"><div class="nm">${d[1]}</div>
-<div class="rl">Roll No: <b>${d[0]}</b> · Top <b>${pct<0.1?pct.toFixed(2):pct.toFixed(1)}%</b>-এর মধ্যে</div>
+<div class="rl">Roll No: <b>${d[0]}</b> · <b style="color:#67E8F9">${CATS[d[2]]} Rank ${fmt(catRank[i])}</b></div>
 <div class="tags"><span class="tag ${CATS[d[2]]}">${CATLABEL[d[2]]}</span>${flagTags(d[3])}
-<span class="tag cat-rank">${CATS[d[2]]} Rank ${fmt(catRank[i])}</span></div></div>
-<button class="sharebtn" title="Share result" onclick="shareResult(${i})">↗</button></div>`;
+<span class="tag cat-rank">👆 Tap করে Rank Card দেখুন</span></div></div>
+<button class="sharebtn" title="Share result" onclick="event.stopPropagation();shareResult(${i})">↗</button></div>`;
 }
 window.shareResult=function(i){
 const d=DATA[i];
@@ -471,7 +517,7 @@ const PER=50;let page=0,highlight=-1;
 function renderMerit(){
 const start=page*PER,end=Math.min(start+PER,TOTAL);let html='';
 for(let i=start;i<end;i++){const d=DATA[i];
-html+=`<div class="mrow" ${i===highlight?'style="border-color:rgba(245,158,11,.85);background:linear-gradient(90deg,rgba(245,158,11,.18),rgba(255,255,255,.04))"':''}>
+html+=`<div class="mrow" onclick="openCard(${i})" ${i===highlight?'style="border-color:rgba(245,158,11,.85);background:linear-gradient(90deg,rgba(245,158,11,.18),rgba(255,255,255,.04))"':''}>
 <div class="rk"><small>RANK</small>${fmt(i+1)}</div>
 <div><div class="nm">${d[1]}</div><div class="rl">Roll: ${d[0]}</div></div>
 <div class="tags" style="margin:0"><span class="tag ${CATS[d[2]]}">${CATS[d[2]]}</span>${flagTags(d[3])}</div></div>`}
@@ -498,12 +544,51 @@ $('#catBars').innerHTML=CATS.map((c,i)=>`<div class="bar-row"><span>${CATLABEL[i
 const flagNames={1:'PwBD — Persons with Benchmark Disabilities',2:'MSP — Meritorious Sports Person',4:'EWS — Economically Weaker Section',8:'Ex-SM — Ex-Servicemen'};
 $('#flagStats').innerHTML=FLAGS.map(([b])=>`<div class="bar-row" style="grid-template-columns:1fr auto"><span style="font-weight:600">${flagNames[b]}</span><b style="color:var(--gold2)">${fmt(flagCount[b])} জন</b></div>`).join('');
 $('#top10').innerHTML=Array.from({length:10},(_,i)=>{const d=DATA[i];
-return `<div class="mrow"><div class="rk"><small>RANK</small>${i+1}</div>
+return `<div class="mrow" onclick="openCard(${i})"><div class="rk"><small>RANK</small>${i+1}</div>
 <div><div class="nm">${d[1]}</div><div class="rl">Roll: ${d[0]}</div></div>
 <div class="tags" style="margin:0"><span class="tag ${CATS[d[2]]}">${CATS[d[2]]}</span>${flagTags(d[3])}</div></div>`}).join('');
 function topCounts(n){const c=[0,0,0,0];for(let i=0;i<n;i++)c[DATA[i][2]]++;return c}
 $('#topTable').innerHTML='<tr><th>শীর্ষ</th>'+CATLABEL.map(c=>`<th>${c}</th>`).join('')+'</tr>'
 +[100,500,1000,5000,10000].map(n=>`<tr><td><b>Top ${fmt(n)}</b></td>`+topCounts(n).map(v=>`<td><b>${fmt(v)}</b></td>`).join('')+'</tr>').join('');
+
+/* rank card modal */
+const QUAL=[40,38,35,30];
+window.openCard=function(i){
+const d=DATA[i],rank=i+1,cr=catRank[i],ct=catCount[d[2]];
+const pct=rank/TOTAL*100,cpct=cr/ct*100,pos=Math.max(1.5,Math.min(98.5,pct));
+const fp=v=>v<0.01?'<0.01':v<0.1?v.toFixed(2):v.toFixed(1);
+const flagNamesFull={1:'PwBD',2:'MSP (Sports)',4:'EWS',8:'Ex-Servicemen'};
+const flags=FLAGS.filter(([b])=>d[3]&b).map(([b])=>flagNamesFull[b]);
+$('#rankCard').innerHTML=`
+<button class="rc-close" onclick="closeCard()">✕</button>
+<div class="rc-head">
+<span class="q">✅ QUALIFIED — Part-I + Part-II</span>
+<h3>${d[1]}</h3>
+<div class="rl">Roll No: <b>${d[0]}</b> · WBPSC Clerkship 2023</div>
+<div class="tags" style="justify-content:center"><span class="tag ${CATS[d[2]]}">${CATLABEL[d[2]]} Category</span>${flagTags(d[3])}</div>
+</div>
+<div class="rc-ranks">
+<div class="rc-rank gen"><small>🏆 GENERAL RANK</small><b>${fmt(rank)}</b><span>মোট ${fmt(TOTAL)} জনের মধ্যে</span></div>
+<div class="rc-rank cat"><small>🎖️ ${CATS[d[2]]} CATEGORY RANK</small><b>${fmt(cr)}</b><span>${CATS[d[2]]} মোট ${fmt(ct)} জনের মধ্যে</span></div>
+</div>
+<div class="rc-pos">
+<div class="lbl"><span>Rank 1</span><span>আপনার অবস্থান · Top ${fp(pct)}%</span><span>${fmt(TOTAL)}</span></div>
+<div class="rc-track"><div class="rc-fill" style="width:${pos}%"></div><div class="rc-dot" style="left:${pos}%"></div></div>
+</div>
+<div class="rc-grid">
+<div class="rc-cell"><small>Percentile (General)</small><b>Top ${fp(pct)}%</b></div>
+<div class="rc-cell"><small>Percentile (${CATS[d[2]]})</small><b>Top ${fp(cpct)}%</b></div>
+<div class="rc-cell"><small>আপনার সামনে</small><b>${fmt(rank-1)} জন</b></div>
+<div class="rc-cell"><small>আপনার পিছনে</small><b>${fmt(TOTAL-rank)} জন</b></div>
+<div class="rc-cell"><small>Category</small><b>${CATLABEL[d[2]]}${flags.length?' + '+flags.join(', '):''}</b></div>
+<div class="rc-cell"><small>${CATS[d[2]]} Qualifying Marks</small><b>${QUAL[d[2]]}% (aggregate)</b></div>
+</div>
+<button class="rc-share" onclick="shareResult(${i})">↗ এই Rank Card Share করুন</button>
+<div class="rc-brand"><b>SSC INSIGHT Bengali</b> by Dyutimala Datta · Next Step: Computer Typing Test ⌨️</div>`;
+$('#modalBg').classList.add('open');document.body.style.overflow='hidden';
+};
+window.closeCard=function(){$('#modalBg').classList.remove('open');document.body.style.overflow=''};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
 /* count-up */
 (function(){const el=$('#totalNum');let v=0;const step=Math.ceil(TOTAL/45);
 const iv=setInterval(()=>{v+=step;if(v>=TOTAL){v=TOTAL;clearInterval(iv)}el.textContent=fmt(v)},28)})();
