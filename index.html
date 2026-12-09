@@ -237,6 +237,16 @@ border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 4px 14px rgba(
 background:linear-gradient(90deg,#128C4B,#25D366);box-shadow:0 12px 28px rgba(37,211,102,.35)}
 .rc-brand{text-align:center;color:var(--muted2);font-size:12px;margin-top:13px;font-weight:600}
 .rc-brand b{color:var(--muted)}
+
+.rc-break{margin:2px 0 14px}
+.rc-break h4{font-size:14.5px;font-weight:800;margin-bottom:9px;color:#fff}
+.rc-brow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:11px 13px;border-radius:14px;margin-bottom:7px;
+background:rgba(255,255,255,.055);border:1px solid rgba(148,163,184,.28)}
+.rc-brow .bl{font-weight:700;font-size:14.5px}
+.rc-brow .bl small{display:block;color:var(--muted2);font-size:12px;font-weight:600;margin-top:1px}
+.rc-brow .bv{text-align:right}
+.rc-brow .bv b{font-size:20px;color:var(--gold2)}
+.rc-brow .bv small{display:block;color:var(--muted);font-size:11.5px;font-weight:700}
 </style>
 </head>
 <body>
@@ -433,7 +443,8 @@ const TOTAL=DATA.length;
 const fmt=n=>n.toLocaleString('en-IN');
 /* category rank precompute */
 const catRank=new Int32Array(TOTAL);const catCount=[0,0,0,0];const flagCount={1:0,2:0,4:0,8:0};
-DATA.forEach((d,i)=>{catRank[i]=++catCount[d[2]];FLAGS.forEach(([b])=>{if(d[3]&b)flagCount[b]++})});
+const flagRank={1:new Int32Array(TOTAL),2:new Int32Array(TOTAL),4:new Int32Array(TOTAL),8:new Int32Array(TOTAL)};
+DATA.forEach((d,i)=>{catRank[i]=++catCount[d[2]];FLAGS.forEach(([b])=>{if(d[3]&b)flagRank[b][i]=++flagCount[b]})});
 const $=s=>document.querySelector(s);
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 /* tabs */
@@ -559,6 +570,10 @@ const pct=rank/TOTAL*100,cpct=cr/ct*100,pos=Math.max(1.5,Math.min(98.5,pct));
 const fp=v=>v<0.01?'<0.01':v<0.1?v.toFixed(2):v.toFixed(1);
 const flagNamesFull={1:'PwBD',2:'MSP (Sports)',4:'EWS',8:'Ex-Servicemen'};
 const flags=FLAGS.filter(([b])=>d[3]&b).map(([b])=>flagNamesFull[b]);
+const brow=(label,sub,r,tot)=>`<div class="rc-brow"><div class="bl">${label}<small>${sub}</small></div><div class="bv"><b>${fmt(r)}</b><small>Top ${fp(r/tot*100)}% · মোট ${fmt(tot)} জন</small></div></div>`;
+let breakRows=brow('🏆 General (সবার মধ্যে)','সব category মিলিয়ে',rank,TOTAL)
++brow('🎖️ '+CATLABEL[d[2]]+' Category',CATS[d[2]]+' candidate-দের মধ্যে',cr,ct);
+FLAGS.forEach(([b])=>{if(d[3]&b)breakRows+=brow('⭐ '+flagNamesFull[b],flagNamesFull[b]+' candidate-দের মধ্যে',flagRank[b][i],flagCount[b])});
 $('#rankCard').innerHTML=`
 <button class="rc-close" onclick="closeCard()">✕</button>
 <div class="rc-head">
@@ -583,6 +598,7 @@ $('#rankCard').innerHTML=`
 <div class="rc-cell"><small>Category</small><b>${CATLABEL[d[2]]}${flags.length?' + '+flags.join(', '):''}</b></div>
 <div class="rc-cell"><small>${CATS[d[2]]} Qualifying Marks</small><b>${QUAL[d[2]]}% (aggregate)</b></div>
 </div>
+<div class="rc-break"><h4 class="bn">📋 Category-wise Rank — সব হিসাব একসঙ্গে</h4>${breakRows}</div>
 <button class="rc-share" onclick="shareResult(${i})">↗ এই Rank Card Share করুন</button>
 <div class="rc-brand"><b>SSC INSIGHT Bengali</b> by Dyutimala Datta · Next Step: Computer Typing Test ⌨️</div>`;
 $('#modalBg').classList.add('open');document.body.style.overflow='hidden';
