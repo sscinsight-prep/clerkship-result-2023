@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0B1030">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -194,6 +194,35 @@ padding:13px 22px;border-radius:999px;border:1px solid rgba(52,211,153,.55);box-
 box-shadow:0 16px 42px rgba(124,58,237,.45);transition:.2s;line-height:0}
 .promo:hover{transform:translateY(-2px);box-shadow:0 20px 50px rgba(236,72,153,.5)}
 .promo img{width:100%;height:auto;display:block}
+/* touch typing course promo — aristocratic, restrained gold on deep ink */
+.typepromo{display:block;text-decoration:none;color:#F3EDDC;margin:6px 0 16px;border-radius:10px;overflow:hidden;
+background:linear-gradient(165deg,#131A3E 0%,#0C1129 58%,#0A0E22 100%);
+border:1px solid rgba(198,161,91,.55);
+box-shadow:0 18px 42px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
+animation:rise .4s both;transition:border-color .25s,box-shadow .25s}
+.typepromo:hover{border-color:rgba(198,161,91,.9);box-shadow:0 20px 46px rgba(0,0,0,.55),0 0 0 1px rgba(198,161,91,.22)}
+.typepromo .tp-in{margin:7px;border:1px solid rgba(198,161,91,.28);border-radius:6px;padding:22px 20px 20px;text-align:center;position:relative}
+.tp-kick{display:flex;align-items:center;justify-content:center;gap:12px;font-size:10.5px;font-weight:700;
+letter-spacing:3.2px;color:#C6A15B;text-transform:uppercase;white-space:nowrap}
+.tp-kick::before,.tp-kick::after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,rgba(198,161,91,.75))}
+.tp-kick::after{background:linear-gradient(90deg,rgba(198,161,91,.75),transparent)}
+.typepromo h3{font-size:clamp(20px,5.4vw,25px);font-weight:700;line-height:1.32;margin:14px 0 8px;color:#F7F2E2;letter-spacing:.2px}
+.typepromo h3 .serif{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;color:#D8B878;letter-spacing:.4px}
+.typepromo p{color:#B9BDCB;font-size:13.5px;line-height:1.75;max-width:44ch;margin:0 auto}
+.typepromo p b{color:#EFE7D2;font-weight:600}
+.tp-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 4px;color:#C6A15B;font-size:8px}
+.tp-rule::before,.tp-rule::after{content:"";height:1px;width:72px;background:linear-gradient(90deg,transparent,rgba(198,161,91,.55))}
+.tp-rule::after{background:linear-gradient(90deg,rgba(198,161,91,.55),transparent)}
+.tp-stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin:10px 0 18px}
+.tp-stat{padding:4px 8px}
+.tp-stat+.tp-stat{border-left:1px solid rgba(198,161,91,.25)}
+.tp-stat b{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(17px,4.8vw,21px);color:#D8B878;line-height:1.2;white-space:nowrap}
+.tp-stat span{display:block;margin-top:4px;font-size:11.5px;line-height:1.5;color:#A7ACBD;font-weight:500}
+.tp-btn{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:clamp(12.5px,3.7vw,14.5px);letter-spacing:.3px;white-space:nowrap;
+color:#171106;padding:14px 12px;border-radius:6px;
+background:linear-gradient(180deg,#DDBE82,#C6A15B);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px rgba(0,0,0,.4)}
+.tp-btn .arr{font-weight:400}
+.tp-sub{text-align:center;color:#8B90A3;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-top:13px;white-space:nowrap}
 
 /* rank card modal */
 .rcard,.mrow{cursor:pointer}
@@ -299,6 +328,7 @@ background:rgba(255,255,255,.055);border:1px solid rgba(148,163,184,.28)}
 <div class="notice bn" style="margin-top:12px">📅 <b>English Type Test: 16 ও 18 January 2027।</b> Bengali ও Low Vision test-এর schedule পরে জানানো হবে। Shortlist মানেই final selection নয় — Type Test qualify, document verification ও vacancy-র উপর নির্ভর করবে।</div>
 </div>
 <div id="typeResults"></div>
+<div id="typePromoStatic"></div>
 <div id="typeList"></div>
 <div class="pager">
 <button id="typePrev">← Prev</button>
@@ -337,9 +367,7 @@ background:rgba(255,255,255,.055);border:1px solid rgba(148,163,184,.28)}
 </div>
 </div>
 <div id="results"></div>
-<a class="promo" href="https://play.google.com/store/apps/details?id=com.ejrlhf.xecukh" target="_blank" rel="noopener" aria-label="Touch Typing Course — English by Dyutimala Datta App, Google Play থেকে Download করুন">
-<img src="banner.jpg" alt="WBPSC Clerkship 2023 — Next Step Typing Test | Touch Typing Course | English by Dyutimala Datta App" loading="lazy">
-</a>
+<div id="searchPromoStatic"></div>
 
 
 <div class="card">
@@ -474,6 +502,24 @@ const TYPE={"1100010":1,"1100092":1,"1100097":1,"1100120":1,"1100122":1,"1100158
 const TYPELABEL={1:'⌨️ Type Test: English',2:'⌨️ Type Test: Bengali',3:'⌨️ Type Test: Low Vision English',4:'⌨️ Type Test: Low Vision Bengali'};
 const typeOf=i=>TYPE[DATA[i][0]]||0;
 const typeTag=i=>typeOf(i)?`<span class="tag" style="background:rgba(16,185,129,.22);color:#6EE7B7;border:1px solid rgba(16,185,129,.5)">${TYPELABEL[typeOf(i)]} Qualified ✅</span>`:'';
+/* Touch Typing Course promo — English by Dyutimala Datta app (Google Play) */
+const TYPECOURSE_URL='https://play.google.com/store/apps/details?id=com.ejrlhf.xecukh';
+function typingPromo(qualified){
+return `<a class="typepromo" href="${TYPECOURSE_URL}" target="_blank" rel="noopener" aria-label="Touch Typing Course — English by Dyutimala Datta App, Google Play থেকে Download করুন">
+<div class="tp-in">
+<span class="tp-kick">Next Step · Typing Test</span>
+<h3 class="bn">${qualified?'Type Test-এর জন্য Qualified —<br>এবার <span class="serif">Touch Typing</span>-এ দক্ষ হোন':'<span class="serif">Touch Typing Course</span><br>Typing Test-এর জন্য প্রস্তুতি শুরু করুন'}</h3>
+<p class="bn"><b>English by Dyutimala Datta</b> app-এর Touch Typing Course দিয়ে এখনই practice শুরু করুন — দ্রুত ও নির্ভুল টাইপ করাই এখন আসল লক্ষ্য।</p>
+<div class="tp-rule">◆</div>
+<div class="tp-stats bn">
+<div class="tp-stat"><b>১০ দিন</b><span>Keyboard না দেখে টাইপ</span></div>
+<div class="tp-stat"><b>25–30 WPM</b><span>২০ দিনে লক্ষ্য</span></div>
+<div class="tp-stat"><b>40–60+ WPM</b><span>নিয়মিত Practice-এ</span></div>
+</div>
+<span class="tp-btn bn">Google Play থেকে App Download করুন <span class="arr">→</span></span>
+<div class="tp-sub">English by Dyutimala Datta · SSC INSIGHT Bengali</div>
+</div></a>`;
+}
 const CATS=['GEN','OBC','SC','ST'];
 const CATLABEL=['GEN / UR','OBC','SC','ST'];
 const FLAGS=[[1,'PwBD'],[2,'MSP'],[4,'EWS'],[8,'EX-SM']];
@@ -514,13 +560,14 @@ return `<div class="rcard" onclick="openCard(${i})" style="animation-delay:${Mat
 }
 window.shareResult=function(i){
 const d=DATA[i];
-const text=`🏆 WBPSC Clerkship 2023 Result\n${d[1]} — Rank ${fmt(i+1)} (Roll: ${d[0]}, ${CATLABEL[d[2]]})${typeOf(i)?'\n✅ Computer Type Test Qualified ('+TYPELABEL[typeOf(i)].replace('⌨️ Type Test: ','')+')':''}\nনিজের result খুঁজুন 👉 ${location.href}\n— SSC INSIGHT Bengali`;
+const text=`🏆 WBPSC Clerkship 2023 Result\n${d[1]} — Rank ${fmt(i+1)} (Roll: ${d[0]}, ${CATLABEL[d[2]]})${typeOf(i)?'\n✅ Computer Type Test Qualified ('+TYPELABEL[typeOf(i)].replace('⌨️ Type Test: ','')+')\n⌨️ Typing Test-এর প্রস্তুতি — Touch Typing Course (English by Dyutimala Datta App): '+TYPECOURSE_URL:''}\nনিজের result খুঁজুন 👉 ${location.href}\n— SSC INSIGHT Bengali`;
 if(navigator.share){navigator.share({title:'WBPSC Clerkship 2023 Result',text}).catch(()=>{})}
 else{navigator.clipboard&&navigator.clipboard.writeText(text);toast('✅ Result copy হয়ে গেছে — যেখানে খুশি paste করুন')}
 };
 function runSearch(scroll=true){
 const raw=$('#q').value.trim().toUpperCase();
 const box=$('#results');
+$('#searchPromoStatic').style.display=(raw||selCat>=0||selFlags)?'none':'';
 if(!raw&&selCat<0&&!selFlags){box.innerHTML='';return}
 let hits=[];
 if(!raw){for(let i=0;i<TOTAL&&hits.length<400;i++)if(passFilter(DATA[i]))hits.push(i)}
@@ -542,7 +589,8 @@ box.innerHTML=`<div class="card empty"><div class="big">😔</div><b class="bn">
 <div class="bn" style="margin-top:6px">নাম-এর spelling বা Roll Number আবার check করুন।<br>শুধু পদবি (surname) দিয়েও search করা যায়।</div></div>`;return}
 const show=hits.slice(0,60);
 box.innerHTML=`<div class="reshead"><b class="bn">🎉 ${fmt(hits.length)} জন পাওয়া গেছে</b><span>${hits.length>60?'প্রথম 60 জন দেখাচ্ছে — আরও নির্দিষ্ট করে লিখুন':''}</span></div>`
-+show.map((i,k)=>resultCard(i,k)).join('');
++resultCard(show[0],0)+typingPromo(show.some(i=>typeOf(i)))
++show.slice(1).map((i,k)=>resultCard(i,k+1)).join('');
 if(scroll)box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 let deb;$('#q').addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(()=>runSearch(false),220)});
@@ -637,6 +685,7 @@ $('#rankCard').innerHTML=`
 <div class="rc-cell"><small>${CATS[d[2]]} Qualifying Marks</small><b>${QUAL[d[2]]}% (aggregate)</b></div>
 </div>
 <div class="rc-break"><h4 class="bn">📋 Category-wise Rank — সব হিসাব একসঙ্গে</h4>${breakRows}</div>
+${typeOf(i)?typingPromo(true):''}
 <button class="rc-share" onclick="shareResult(${i})">↗ এই Rank Card Share করুন</button>
 <div class="rc-brand"><b>SSC INSIGHT Bengali</b> by Dyutimala Datta · Next Step: Computer Typing Test ⌨️</div>`;
 $('#modalBg').classList.add('open');document.body.style.overflow='hidden';
@@ -664,6 +713,7 @@ $('#typePrev').onclick=()=>{if(typePage>0){typePage--;renderTypeList();window.sc
 $('#typeNext').onclick=()=>{if((typePage+1)*TPER<typeFiltered().length){typePage++;renderTypeList();window.scrollTo({top:0,behavior:'smooth'})}};
 function runTypeSearch(){
 const raw=$('#tq').value.trim().toUpperCase(),box=$('#typeResults');
+$('#typePromoStatic').style.display=raw?'none':'';
 if(!raw){box.innerHTML='';return}
 let hits=[];
 if(/^\d+$/.test(raw)){const exact=[],part=[];
@@ -677,12 +727,16 @@ if(!hits.length){
 const inMerit=/^\d+$/.test(raw)?DATA.findIndex(d=>d[0]===raw):-1;
 box.innerHTML=`<div class="card empty"><div class="big">${inMerit>=0?'😔':'🔍'}</div><b class="bn">${inMerit>=0?'এই Roll Computer Type Test list-এ নেই':'Type Test list-এ পাওয়া যায়নি'}</b>
 <div class="bn" style="margin-top:6px">${inMerit>=0?DATA[inMerit][1]+' (Merit Rank '+fmt(inMerit+1)+') — 12,860 জনের Type Test qualified list-এ এই Roll নেই।':'নাম-এর spelling বা Roll Number আবার check করুন।'}</div></div>`;return}
+const tshow=hits.slice(0,60);
 box.innerHTML=`<div class="reshead"><b class="bn">🎉 ${fmt(hits.length)} জন Type Test Qualified পাওয়া গেছে</b><span>${hits.length>60?'প্রথম 60 জন দেখাচ্ছে':''}</span></div>`
-+hits.slice(0,60).map((i,k)=>resultCard(i,k)).join('');
++resultCard(tshow[0],0)+typingPromo(true)
++tshow.slice(1).map((i,k)=>resultCard(i,k+1)).join('');
 }
 let tdeb;$('#tq').addEventListener('input',()=>{clearTimeout(tdeb);tdeb=setTimeout(runTypeSearch,220)});
 $('#tq').addEventListener('keydown',e=>{if(e.key==='Enter')runTypeSearch()});
 $('#typeSearchBtn').onclick=runTypeSearch;
+$('#typePromoStatic').innerHTML=typingPromo(true);
+$('#searchPromoStatic').innerHTML=typingPromo(false);
 renderTypeList();
 /* type stats */
 (function(){const counts={1:0,2:0,3:0,4:0},cats=[0,0,0,0];
